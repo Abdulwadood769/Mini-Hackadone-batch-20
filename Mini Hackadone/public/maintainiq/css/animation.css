@@ -1,0 +1,222 @@
+/* ===== Keyframes ===== */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1)
+    }
+
+    50% {
+        transform: translate(30px, -40px) scale(1.05)
+    }
+}
+
+@keyframes tilt {
+
+    0%,
+    100% {
+        transform: rotateX(14deg) rotateY(-6deg)
+    }
+
+    50% {
+        transform: rotateX(10deg) rotateY(4deg)
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        transform: scale(.92)
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1)
+    }
+}
+
+@keyframes slide-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(-20px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0)
+    }
+}
+
+@keyframes slide-in-right {
+    from {
+        opacity: 0;
+        transform: translateX(20px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0)
+    }
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateX(40px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0)
+    }
+}
+
+@keyframes toast-out {
+    to {
+        opacity: 0;
+        transform: translateX(40px)
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+@keyframes grow {
+    from {
+        transform: scaleX(0);
+        transform-origin: left
+    }
+
+    to {
+        transform: scaleX(1)
+    }
+}
+
+@keyframes glow-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(124, 140, 255, .4)
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(124, 140, 255, .8)
+    }
+}
+
+/* ===== Loader ===== */
+.app-loader {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-0);
+    display: grid;
+    place-items: center;
+    z-index: 9999;
+    transition: opacity .4s ease
+}
+
+.app-loader.hide {
+    opacity: 0;
+    pointer-events: none
+}
+
+.loader-ring {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 3px solid rgba(124, 140, 255, .2);
+    border-top-color: var(--primary);
+    animation: spin 1s linear infinite;
+    margin-bottom: 16px
+}
+
+.loader-text {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: .2em;
+    color: var(--text-dim);
+    text-align: center
+}
+
+/* ===== Reveal on scroll ===== */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1)
+}
+
+[data-reveal].in {
+    opacity: 1;
+    transform: translateY(0)
+}
+
+/* ===== Hover lift utility ===== */
+.hover-lift {
+    transition: transform .25s ease, box-shadow .25s ease
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg)
+}
+
+/* ===== Glow ===== */
+.glow {
+    animation: glow-pulse 3s ease-in-out infinite
+}
+
+/* ===== Ripple (used inside .btn via JS) ===== */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .35);
+    transform: scale(0);
+    animation: ripple .6s ease-out;
+    pointer-events: none
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0
+    }
+}
+
+/* ===== Page transition ===== */
+.page-in {
+    animation: fade-up .5s ease both
+}
+
+/* ===== 3D card tilt (mouse) ===== */
+.tilt {
+    transition: transform .15s ease;
+    transform-style: preserve-3d;
+    will-change: transform
+}
